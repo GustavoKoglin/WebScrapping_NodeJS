@@ -135,11 +135,13 @@ app.use('*', (req, res) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  logger.info(`🚀 Professional Web Scraping API started on port ${PORT}`);
-  logger.info(`📖 API Documentation available at http://localhost:${PORT}/api-docs`);
-  logger.info(`🔍 Health check available at http://localhost:${PORT}/health`);
-});
+if (require.main === module) {
+  // Start server
+  app.listen(PORT, () => {
+    logger.info(`🚀 Professional Web Scraping API started on port ${PORT}`);
+    logger.info(`📖 API Documentation available at http://localhost:${PORT}/api-docs`);
+    logger.info(`🔍 Health check available at http://localhost:${PORT}/health`);
+  });
+}
 
 module.exports = app;
